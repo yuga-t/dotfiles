@@ -1,5 +1,5 @@
 # デフォルトエディタ (yazi の $EDITOR オープナーなどが参照する)
-export EDITOR=nvim
+export EDITOR="${EDITOR:-nvim}"
 
 # Ubuntu's /etc/zsh/zshrc leaves compinit to our interactive configuration.
 skip_global_compinit=1
