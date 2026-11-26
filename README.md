@@ -73,7 +73,7 @@ CLI ツールは `packages.sh` から `devbox global add` で導入する。Devb
 
 `install.sh` は clone に必要な Git を apt で導入する。`packages.sh` は Devbox の未導入パッケージを追加するだけなので、手動で試しているグローバルパッケージを上書きで削除しない。
 
-`~/.zshenv` は `devbox global shellenv` を評価するため、対話型・非対話型の zsh で `devbox shell` なしで利用できる。パッケージの解決結果は Devbox のグローバル環境側で保持される。
+`~/.zshenv` は `devbox global shellenv` を評価するため、対話型・非対話型の zsh で `devbox shell` なしで利用できる。この設定で初期化したグローバルプロファイルの `bin` が `PATH` に残っている場合は、再初期化を省く。パッケージの解決結果は Devbox のグローバル環境側で保持される。
 
 `zsh`、`fcitx5`、`fcitx5-mozc`、`ddcutil`、`wl-clipboard` など、デスクトップ環境やホスト固有の機能に依存するものは apt で管理する。`neovim`、`herdr`、`hunk` も Devbox で管理する。
 

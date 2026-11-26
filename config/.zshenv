@@ -19,11 +19,14 @@ if [ -d "/usr/local/android-studio/jbr" ]; then
     export PATH="$JAVA_HOME/bin:$PATH"
 fi
 
-# Devbox global packages
-if command -v devbox >/dev/null 2>&1 \
+# Devbox global packages. Reuse the inherited profile while its bin is on PATH.
+if [[ ! -d ${DOTFILES_DEVBOX_GLOBAL_BIN:-} || ${path[(Ie)$DOTFILES_DEVBOX_GLOBAL_BIN]} == 0 ]] \
+    && command -v devbox >/dev/null 2>&1 \
     && devbox global list >/dev/null 2>&1 \
-    && _devbox_shellenv=$(devbox global shellenv 2>/dev/null); then
-    eval "$_devbox_shellenv"
+    && _devbox_shellenv=$(devbox global shellenv 2>/dev/null) \
+    && eval "$_devbox_shellenv" \
+    && [[ -n ${DEVBOX_PACKAGES_DIR:-} ]]; then
+    export DOTFILES_DEVBOX_GLOBAL_BIN="$DEVBOX_PACKAGES_DIR/bin"
 fi
 unset _devbox_shellenv
 
