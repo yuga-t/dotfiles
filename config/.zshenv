@@ -1,19 +1,17 @@
-# PATH
-if [ -d "$HOME/.local/bin" ]; then
-    export PATH="$HOME/.local/bin:$PATH"
-fi
-if [ -d "/usr/local/go/bin" ]; then
-    export PATH="/usr/local/go/bin:$PATH"
-fi
-if [ -d "$HOME/go/bin" ]; then
-    export PATH="$HOME/go/bin:$PATH"
-fi
+# デフォルトエディタ (yazi の $EDITOR オープナーなどが参照する)
+export EDITOR=nvim
+
+# Base PATH, highest priority first. (N-/) keeps existing directories only.
+typeset -U PATH path
+path=(
+    "$HOME/go/bin"(N-/)
+    /usr/local/go/bin(N-/)
+    "$HOME/.local/bin"(N-/)
+    "${path[@]}"
+)
 
 # Rust
 [ -f "$HOME/.cargo/env" ] && . "$HOME/.cargo/env"
-
-# デフォルトエディタ (yazi の $EDITOR オープナーなどが参照する)
-export EDITOR=nvim
 
 # Android Studio
 if [ -d "/usr/local/android-studio/jbr" ]; then
@@ -21,5 +19,18 @@ if [ -d "/usr/local/android-studio/jbr" ]; then
     export PATH="$JAVA_HOME/bin:$PATH"
 fi
 
-# local override
+# Devbox global packages
+if command -v devbox >/dev/null 2>&1 \
+    && devbox global list >/dev/null 2>&1 \
+    && _devbox_shellenv=$(devbox global shellenv 2>/dev/null); then
+    eval "$_devbox_shellenv"
+fi
+unset _devbox_shellenv
+
+# Atuin PATH
+if [ -f "$HOME/.atuin/bin/env" ]; then
+    . "$HOME/.atuin/bin/env"
+fi
+
+# Local override
 [ -f "$HOME/.zshenv.local" ] && source "$HOME/.zshenv.local"

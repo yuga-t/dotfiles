@@ -1,9 +1,3 @@
-# Devbox global packages
-if command -v devbox >/dev/null 2>&1 \
-    && devbox global list >/dev/null 2>&1; then
-    eval "$(devbox global shellenv)"
-fi
-
 # direnv (per-project devbox auto-activation)
 if command -v direnv >/dev/null 2>&1; then
     eval "$(direnv hook zsh)"
@@ -42,9 +36,6 @@ if command -v bat >/dev/null 2>&1; then
 fi
 
 # Atuin
-if [ -f "$HOME/.atuin/bin/env" ]; then
-    . "$HOME/.atuin/bin/env"
-fi
 if command -v atuin >/dev/null 2>&1; then
     eval "$(atuin init zsh)"
     if command -v fzf >/dev/null 2>&1; then
