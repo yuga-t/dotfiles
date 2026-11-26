@@ -35,14 +35,6 @@ if command -v bat >/dev/null 2>&1; then
     alias batpp="bat -pp"
 fi
 
-# Atuin
-if command -v atuin >/dev/null 2>&1; then
-    eval "$(atuin init zsh)"
-    if command -v fzf >/dev/null 2>&1; then
-        alias atuinfzf="atuin history list --cmd-only | fzf"
-    fi
-fi
-
 # Sheldon loads Oh My Zsh, plugins, and Starship.
 if command -v sheldon >/dev/null 2>&1; then
     eval "$(sheldon source)"

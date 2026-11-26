@@ -30,10 +30,5 @@ if [[ ! -d ${DOTFILES_DEVBOX_GLOBAL_BIN:-} || ${path[(Ie)$DOTFILES_DEVBOX_GLOBAL
 fi
 unset _devbox_shellenv
 
-# Atuin PATH
-if [ -f "$HOME/.atuin/bin/env" ]; then
-    . "$HOME/.atuin/bin/env"
-fi
-
 # Local override
 [ -f "$HOME/.zshenv.local" ] && source "$HOME/.zshenv.local"
