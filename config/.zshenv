@@ -1,6 +1,9 @@
 # デフォルトエディタ (yazi の $EDITOR オープナーなどが参照する)
 export EDITOR=nvim
 
+# Ubuntu's /etc/zsh/zshrc leaves compinit to our interactive configuration.
+skip_global_compinit=1
+
 # Base PATH, highest priority first. (N-/) keeps existing directories only.
 typeset -U PATH path
 path=(

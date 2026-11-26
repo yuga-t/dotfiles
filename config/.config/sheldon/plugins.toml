@@ -20,14 +20,9 @@ github = "romkatv/zsh-defer"
 [templates]
 defer = "{% for file in files %}zsh-defer source \"{{ file }}\"\n{% endfor %}"
 
-# compinit に依存するプラグインがあるため: git-completion-zsh
-# ref: https://ktrysmt.github.io/blog/migrate-zinit-to-sheldon/
-[plugins.compinit]
-inline = 'autoload -Uz compinit && zsh-defer compinit'
-
+# Add the completion directory to fpath before Oh My Zsh runs compinit.
 [plugins.zsh-completions]
 github = "zsh-users/zsh-completions"
-apply = ["defer"]
 
 [plugins.zsh-autosuggestions]
 github = "zsh-users/zsh-autosuggestions"
@@ -39,10 +34,6 @@ apply = ["defer"]
 
 [plugins.oh-my-zsh]
 github = "ohmyzsh/ohmyzsh"
-
-[plugins.git-completion-zsh]
-remote = "https://raw.githubusercontent.com/git/git/master/contrib/completion/git-completion.zsh"
-apply = ["fpath"]
 
 [plugins.starship]
 inline = 'eval "$(starship init zsh)"'

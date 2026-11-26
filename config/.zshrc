@@ -40,5 +40,11 @@ if command -v sheldon >/dev/null 2>&1; then
     eval "$(sheldon source)"
 fi
 
+# Keep standard completion available without Oh My Zsh.
+if (( ! $+functions[compdef] )); then
+    autoload -Uz compinit
+    compinit
+fi
+
 # Local override
 [ -f "$HOME/.zshrc.local" ] && source "$HOME/.zshrc.local"
