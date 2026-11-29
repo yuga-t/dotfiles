@@ -74,7 +74,24 @@ install_yazi_plugins() {
             yazi-rs/plugins:git
             Rolv-Apneseth/starship
         )
-        ya pkg add "${plugins[@]}"
+        local registered plugin
+        local missing=() existing=()
+        registered=$(ya pkg list | awk '/^[[:space:]]/ { print $1 }')
+
+        for plugin in "${plugins[@]}"; do
+            if grep -Fxq -- "$plugin" <<< "$registered"; then
+                existing+=("$plugin")
+            else
+                missing+=("$plugin")
+            fi
+        done
+
+        if [ "${#missing[@]}" -gt 0 ]; then
+            ya pkg add "${missing[@]}"
+        fi
+        if [ "${#existing[@]}" -gt 0 ]; then
+            ya pkg upgrade "${existing[@]}"
+        fi
     fi
 }
 

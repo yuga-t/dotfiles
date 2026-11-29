@@ -25,7 +25,7 @@ curl -fsSL https://raw.githubusercontent.com/yuga-t/dotfiles/main/install.sh | b
 |---|---|---|
 | `install.sh` | ◯ | git の `pull` + `link.sh` + `packages.sh` を順に再実行 |
 | `link.sh` | ◯ (idempotent) | 変化のないファイルはスキップ。差分があるものだけバックアップ + 更新 |
-| `packages.sh` | ◯ | apt は毎回更新、Devbox は不足分を追加、Cica は導入済みならスキップ |
+| `packages.sh` | ◯ | apt は毎回更新、Devbox は不足分を追加、Cica は導入済みならスキップ、指定した Yazi プラグインは追加または更新 |
 
 `link.sh` のファイル別ルール:
 
