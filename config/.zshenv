@@ -16,12 +16,6 @@ path=(
 # Rust
 [ -f "$HOME/.cargo/env" ] && . "$HOME/.cargo/env"
 
-# Android Studio
-if [ -d "/usr/local/android-studio/jbr" ]; then
-    export JAVA_HOME=/usr/local/android-studio/jbr
-    export PATH="$JAVA_HOME/bin:$PATH"
-fi
-
 # Devbox global packages. Reuse the inherited profile while its bin is on PATH.
 if [[ ! -d ${DOTFILES_DEVBOX_GLOBAL_BIN:-} || ${path[(Ie)$DOTFILES_DEVBOX_GLOBAL_BIN]} == 0 ]] \
     && command -v devbox >/dev/null 2>&1 \
