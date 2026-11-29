@@ -61,6 +61,8 @@ install_devbox_packages() {
         yaml-language-server yazi
     )
     devbox global add "${packages[@]}"
+    # 最新のプラグインを入れる前に、既存の Yazi も更新する。
+    devbox global update yazi
     eval "$(devbox global shellenv --preserve-path-stack -r)"
     hash -r
 }

@@ -25,7 +25,7 @@ curl -fsSL https://raw.githubusercontent.com/yuga-t/dotfiles/main/install.sh | b
 |---|---|---|
 | `install.sh` | ◯ | git の `pull` + `link.sh` + `packages.sh` を順に再実行 |
 | `link.sh` | ◯ (idempotent) | 変化のないファイルはスキップ。差分があるものだけバックアップ + 更新 |
-| `packages.sh` | ◯ | apt は毎回更新、Devbox は不足分を追加、Cica は導入済みならスキップ、指定した Yazi プラグインは追加または更新 |
+| `packages.sh` | ◯ | apt は毎回更新、Devbox は不足分を追加して Yazi 本体を更新、Cica は導入済みならスキップ、指定した Yazi プラグインは追加または更新 |
 
 `link.sh` のファイル別ルール:
 
@@ -71,7 +71,7 @@ CLI ツールは `packages.sh` から `devbox global add` で導入する。Devb
 ./packages.sh
 ```
 
-`install.sh` は clone に必要な Git を apt で導入する。`packages.sh` は Devbox の未導入パッケージを追加するだけなので、手動で試しているグローバルパッケージを上書きで削除しない。
+`install.sh` は clone に必要な Git を apt で導入する。`packages.sh` は Devbox の未導入パッケージを既存のグローバル環境に追加する。Yazi 本体は `devbox global update yazi` で更新してから、プラグインを追加または更新する。
 
 `~/.zshenv` は `devbox global shellenv` を評価するため、対話型・非対話型の zsh で `devbox shell` なしで利用できる。この設定で初期化したグローバルプロファイルの `bin` が `PATH` に残っている場合は、再初期化を省く。パッケージの解決結果は Devbox のグローバル環境側で保持される。
 
